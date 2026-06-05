@@ -1,0 +1,284 @@
+/* --- BASE VARIABLES & RESET --- */
+:root {
+    --bg-color: #0a0a0a;
+    --surface-color: #111111;
+    --border-color: #2a2a2a;
+    --text-main: #ededed;
+    --text-muted: #888888;
+    --kairat-yellow: #fde100;
+    --transition: all 0.2s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 40px;
+    letter-spacing: -0.03em;
+}
+
+/* --- HEADER --- */
+.header {
+    position: sticky;
+    top: 0;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 100;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.05em;
+}
+
+.logo-accent {
+    color: var(--kairat-yellow);
+}
+
+.nav {
+    display: flex;
+    gap: 30px;
+}
+
+.nav a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.nav a:hover {
+    color: var(--text-main);
+}
+
+/* --- NEWS SECTION --- */
+.news-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.news-card {
+    flex: 1 1 calc(25% - 20px); /* 4 колонки, учитывая gap */
+    min-width: 250px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.news-card:hover {
+    border-color: var(--kairat-yellow);
+    transform: translateY(-2px);
+}
+
+.tag {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--kairat-yellow);
+    font-weight: 600;
+}
+
+.news-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* --- SQUAD SECTION --- */
+.squad-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.squad-card {
+    flex: 1 1 calc(33.333% - 20px); /* 3 колонки */
+    min-width: 300px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: var(--transition);
+}
+
+.squad-card:hover {
+    background-color: #1a1a1a;
+}
+
+.coach-card {
+    border-color: var(--kairat-yellow);
+}
+
+.player-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--border-color);
+    min-width: 60px;
+    text-align: center;
+    line-height: 1;
+}
+
+.coach-card .player-number {
+    font-size: 1rem;
+    color: var(--kairat-yellow);
+}
+
+.player-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.player-role {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.player-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* --- CALENDAR SECTION --- */
+.calendar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.match-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 24px;
+    flex-wrap: wrap; /* Для мобилок */
+    gap: 16px;
+}
+
+.match-date {
+    font-weight: 600;
+    font-size: 1.1rem;
+    min-width: 150px;
+}
+
+.match-date span {
+    color: var(--kairat-yellow);
+    margin-left: 8px;
+}
+
+.match-teams {
+    flex-grow: 1;
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+.match-teams strong {
+    font-weight: 800;
+}
+
+.vs {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: 0 12px;
+}
+
+.match-location {
+    min-width: 150px;
+    text-align: right;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* --- FOOTER --- */
+.footer {
+    padding: 40px 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-copy {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 24px;
+}
+
+.footer-links a {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.footer-links a:hover {
+    color: var(--text-main);
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 768px) {
+    .news-card { flex: 1 1 calc(50% - 20px); }
+    .squad-card { flex: 1 1 100%; }
+    .match-card { flex-direction: column; align-items: flex-start; text-align: left; }
+    .match-teams { text-align: left; }
+    .match-location { text-align: left; }
+}
+@media (max-width: 480px) {
+    .news-card { flex: 1 1 100%; }
+}
